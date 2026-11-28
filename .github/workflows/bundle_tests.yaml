@@ -13,14 +13,14 @@ jobs:
     strategy:
       matrix:
         operating-system: [ ubuntu-latest ]
-        php: [ '8.2','8.3' ]
-        symfony: ['~6.3.0', '~6.4.0', '~7.0.0' ]
+        php: [ '8.4','8.5' ]
+        symfony: ['~8.1.0', '~8.2.0' ]
 
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v4
 
       - name: "Cache Composer packages"
-        uses: "actions/cache@v3"
+        uses: "actions/cache@v4"
         with:
           path: "~/.composer/cache"
           key: "php-${{ matrix.php }}-symfony-${{ matrix.symfony }}-composer-${{ hashFiles('composer.json') }}"
@@ -43,7 +43,7 @@ jobs:
       - name: Run test suite on PHP ${{ matrix.php }} and Symfony ${{ matrix.symfony }}
         run: ./vendor/bin/phpunit --coverage-clover=coverage.xml
 
-      - uses: codecov/codecov-action@v2
+      - uses: codecov/codecov-action@v4
         with:
           files: ./coverage.xml
           fail_ci_if_error: true # optional (default = false)
@@ -58,7 +58,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - name: install deps, to execute things
         run: composer install --no-scripts --no-autoloader --no-progress --ignore-platform-reqs

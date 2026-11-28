@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Yivoff\CommonmarkBundle\DependencyInjection\Compiler;
 
+use Override;
 use Symfony\Component\DependencyInjection;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\Compiler\ServiceLocatorTagPass;
@@ -15,8 +16,9 @@ use function array_keys;
 /**
  * @internal
  */
-class AddConvertersToTwigExtensionPass implements CompilerPassInterface
+final class AddConvertersToTwigExtensionPass implements CompilerPassInterface
 {
+    #[Override]
     public function process(DependencyInjection\ContainerBuilder $container): void
     {
         $twigExtensionDefinition = $container->getDefinition(YivoffCommonmarkBundle::BUNDLE_PREFIX.'.twig_extension');

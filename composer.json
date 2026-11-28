@@ -1,7 +1,7 @@
 {
   "name": "yivoff/commonmark-bundle",
   "type": "symfony-bundle",
-  "description": "Symfony bundle integrating League CommonMark for Symfony 6.2+ applications",
+  "description": "Symfony bundle integrating League CommonMark for Symfony 8.1+ applications",
   "license": "MIT",
   "authors": [
     {
@@ -10,22 +10,23 @@
     }
   ],
   "require": {
-    "php": "^8.2",
-    "league/commonmark": "^2.2.0",
-    "symfony/config": "^6.3 || ^7.0",
-    "symfony/dependency-injection": "^6.3 || ^7.0",
-    "symfony/framework-bundle": "^6.3 || ^7.0",
-    "symfony/http-kernel": "^6.3 || ^7.0"
+    "php": ">=8.4.1",
+    "league/commonmark": "^2.7",
+    "symfony/config": "^8.1",
+    "symfony/dependency-injection": "^8.1",
+    "symfony/framework-bundle": "^8.1",
+    "symfony/http-kernel": "^8.1"
   },
   "require-dev": {
     "bamarni/composer-bin-plugin": "^1.8.2",
-    "matthiasnoback/symfony-config-test": "^v5.1.0",
-    "nyholm/symfony-bundle-test": "dev-master",
+    "matthiasnoback/symfony-config-test": "^6.2",
+    "nyholm/symfony-bundle-test": "^3.1",
     "roave/security-advisories": "dev-master",
-    "symfony/filesystem": "^6.3 || ^7.0",
-    "symfony/phpunit-bridge": "^6.3 || ^7.0",
-    "symfony/twig-bundle": "^6.3 || ^7.0",
-    "symfony/yaml": "^6.3 || ^7.0"
+    "symfony/filesystem": "^8.1",
+    "symfony/phpunit-bridge": "^8.1",
+    "symfony/twig-bundle": "^8.1",
+    "symfony/validator": "^8.1",
+    "symfony/yaml": "^8.1"
   },
   "config": {
     "allow-plugins": {

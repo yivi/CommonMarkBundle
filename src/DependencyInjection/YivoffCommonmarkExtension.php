@@ -5,26 +5,29 @@ declare(strict_types=1);
 namespace Yivoff\CommonmarkBundle\DependencyInjection;
 
 use League\CommonMark;
+use Override;
 use Symfony\Component\DependencyInjection;
 use Twig\Extension\AbstractExtension;
 use Yivoff\CommonmarkBundle;
 
 use function class_exists;
+use function interface_exists;
 
 /**
  * @internal
  */
-class YivoffCommonmarkExtension extends DependencyInjection\Extension\Extension
+final class YivoffCommonmarkExtension extends DependencyInjection\Extension\Extension
 {
-    public const SERVICE_TAG = CommonmarkBundle\YivoffCommonmarkBundle::BUNDLE_PREFIX.'_converter';
+    public const string SERVICE_TAG = CommonmarkBundle\YivoffCommonmarkBundle::BUNDLE_PREFIX.'_converter';
 
-    public const CLASS_MATRIX
-                             = [
-                                 'github'     => CommonMark\GithubFlavoredMarkdownConverter::class,
-                                 'commonmark' => CommonMark\CommonMarkConverter::class,
-                                 'custom'     => CommonMark\MarkdownConverter::class,
-                             ];
+    public const array CLASS_MATRIX
+        = [
+            'github'     => CommonMark\GithubFlavoredMarkdownConverter::class,
+            'commonmark' => CommonMark\CommonMarkConverter::class,
+            'custom'     => CommonMark\MarkdownConverter::class,
+        ];
 
+    #[Override]
     public function load(array $configs, DependencyInjection\ContainerBuilder $container): void
     {
         $configuration = $this->processConfiguration(new Configuration(), $configs);

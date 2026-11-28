@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace Tests\Yivoff\CommonmarkBundle\Configuration;
 
 use Matthias\SymfonyConfigTest\PhpUnit\ConfigurationTestCaseTrait;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 use Yivoff\CommonmarkBundle\DependencyInjection\Configuration;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversNothing]
 class ConfigurationTest extends TestCase
 {
     use ConfigurationTestCaseTrait;

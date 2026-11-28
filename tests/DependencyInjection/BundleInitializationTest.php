@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Yivoff\CommonmarkBundle\DependencyInjection;
 
 use League\CommonMark;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection;
 use Yivoff\CommonmarkBundle\DependencyInjection\YivoffCommonmarkExtension;
@@ -18,9 +19,8 @@ use function ucwords;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversNothing]
 class BundleInitializationTest extends TestCase
 {
     public function testBasicCommonmarkConfiguration(): void

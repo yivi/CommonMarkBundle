@@ -8,6 +8,7 @@ use League\CommonMark\CommonMarkConverter;
 use League\CommonMark\ConverterInterface;
 use League\CommonMark\GithubFlavoredMarkdownConverter;
 use Nyholm\BundleTest\TestKernel;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Yivoff\CommonmarkBundle\YivoffCommonmarkBundle;
 
@@ -15,9 +16,8 @@ use function trim;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversNothing]
 class ServiceIntegrationTest extends KernelTestCase
 {
     public function testBasicConverter(): void

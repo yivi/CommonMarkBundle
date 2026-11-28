@@ -7,6 +7,7 @@ namespace Yivoff\CommonmarkBundle\Twig;
 use InvalidArgumentException;
 use League\CommonMark\CommonMarkConverter;
 use League\CommonMark\ConverterInterface;
+use Override;
 use Symfony\Component\DependencyInjection\ServiceLocator;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
@@ -21,11 +22,13 @@ use function sprintf;
 /**
  * @internal
  */
-class CommonMarkExtension extends AbstractExtension
+final class CommonMarkExtension extends AbstractExtension
 {
+    /** @psalm-suppress PossiblyUnusedMethod This constructor is invoked by Symfony's service container. */
     public function __construct(private ServiceLocator $serviceLocator) {}
 
     /** @return TwigFilter[] */
+    #[Override]
     public function getFilters(): array
     {
         return [

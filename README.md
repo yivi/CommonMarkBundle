@@ -1,5 +1,5 @@
 # CommonMarkBundle
-A **Symfony 5+** bundle to integrate [league/commonmark](https://github.com/thephpleague/commonmark) v2, 
+A **Symfony 8.1+** bundle to integrate [league/commonmark](https://github.com/thephpleague/commonmark) v2, 
 allowing you to set multiple Commonmark converters.
 
 [![PHP Version Require](http://poser.pugx.org/yivoff/commonmark-bundle/require/php)](https://packagist.org/packages/yivoff/commonmark-bundle)
@@ -21,7 +21,7 @@ allowing you to set multiple Commonmark converters.
 
 ## Requirements
 
-This bundle requires PHP 8+ and Symfony 5+.
+This bundle requires PHP 8.4.1+ and Symfony 8.1+.
 
 ## Installation
 ```sh

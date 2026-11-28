@@ -5,15 +5,16 @@ declare(strict_types=1);
 namespace Tests\Yivoff\CommonmarkBundle\Functional;
 
 use Nyholm\BundleTest\TestKernel;
+use PHPUnit\Framework\Attributes\CoversNothing;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Bundle\TwigBundle\TwigBundle;
+use Twig\Environment;
 use Yivoff\CommonmarkBundle\YivoffCommonmarkBundle;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversNothing]
 class TwigIntegrationTest extends KernelTestCase
 {
     public function testBasicConverter(): void
@@ -27,7 +28,7 @@ class TwigIntegrationTest extends KernelTestCase
 
         $container = self::getContainer();
 
-        /** @var \Twig\Environment $twig */
+        /** @var Environment $twig */
         $twig         = $container->get('twig');
         $template     = $twig->createTemplate('{{ md|commonmark }}');
         $actualHtml   = $twig->render($template, ['md' => '# Hello _World!_']);
@@ -46,7 +47,7 @@ class TwigIntegrationTest extends KernelTestCase
         ]);
         $container = self::getContainer();
 
-        /** @var \Twig\Environment $twig */
+        /** @var Environment $twig */
         $twig       = $container->get('twig');
         $template   = $twig->createTemplate("{{ md|commonmark('gh_converter') }}");
         $actualHtml = $twig->render($template, ['md' => '# Hello _World!_']);

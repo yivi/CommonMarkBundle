@@ -1,8 +1,8 @@
 {
     "require": {
-        "vimeo/psalm": "^5.18.0",
-        "php-standard-library/psalm-plugin": "^2.3.0",
-        "psalm/plugin-symfony": "^v5.1.0"
+        "vimeo/psalm": "^7.23",
+        "php-standard-library/psalm-plugin": "^2.5",
+        "psalm/plugin-symfony": "^5.16"
     },
     "config": {
         "allow-plugins": {

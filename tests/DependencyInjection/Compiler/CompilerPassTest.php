@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Yivoff\CommonmarkBundle\DependencyInjection\Compiler;
 
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection;
 use Symfony\Component\DependencyInjection\ServiceLocator;
@@ -13,9 +14,8 @@ use Yivoff\CommonmarkBundle\YivoffCommonmarkBundle;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversNothing]
 class CompilerPassTest extends TestCase
 {
     public function testDefinition(): void
@@ -42,7 +42,7 @@ class CompilerPassTest extends TestCase
 
         $container->compile();
 
-        /** @var \Tests\Yivoff\CommonmarkBundle\DependencyInjection\Compiler\MockTwigExtension $extension */
+        /** @var MockTwigExtension $extension */
         $extension = $container->get(YivoffCommonmarkBundle::BUNDLE_PREFIX.'.twig_extension');
 
         $this->assertInstanceOf(ServiceLocator::class, $extension->serviceLocator);
